@@ -214,7 +214,7 @@ onFrame((dt) => {
   acc += dt * rate;
   while (acc >= 1) { acc -= 1; if (queue > 0 && active.length < MAXB) { if (!auto) queue--; active.push({ path: sample(), t: -0.6, z: (Math.random() - 0.5) * 0.3 + 0.1 }); } }
   if (acc > 3) acc = 3;
-  const r = S * 0.2; let changed = false, i = 0;
+  const r = S * 0.11; let changed = false, i = 0;
   for (let a = active.length - 1; a >= 0; a--) {
     const b = active[a]; b.t += dt / HOP;
     if (b.t >= n + 1.6) { land(b.path[n - 1]); active.splice(a, 1); changed = true; }
